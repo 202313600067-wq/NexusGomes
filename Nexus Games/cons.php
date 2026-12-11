@@ -2,5 +2,5 @@
     $server = "localhost";
     $user = "root";
     $password = "";
-    $db = "Nexus Games";
+    $db = "Nexus_Games";
 ?>
