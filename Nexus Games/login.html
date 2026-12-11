@@ -1,3 +1,8 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -18,9 +23,6 @@
         <p class="login-subtitle">Bem-vindo de volta, gamer! 🎮</p>
 
         <?php
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
         if (isset($_SESSION["erro"])) {
             echo "<p class='msg-erro' style='background: #5a1a1a; color: #ffb4b4; padding: 10px; border-radius: 6px; margin-bottom: 15px;'>" . $_SESSION["erro"] . "</p>";
             unset($_SESSION["erro"]);
