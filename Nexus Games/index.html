@@ -90,19 +90,17 @@ if (session_status() === PHP_SESSION_NONE) {
                 $consulta = "SELECT * FROM produtos ORDER BY Id";
                 $resultado = banco($server, $user, $password, $db, $consulta);
 
-                if ($resultado->num_rows > 0) {
-                    while ($jogo = $resultado->fetch_assoc()) {
+                if (count($resultado) > 0) {
+                    foreach ($resultado as $jogo) {
                         echo "<div class='card-produto'>";
-                        // Verifica se a imagem existe para não quebrar
                         $img = !empty($jogo["imagem"]) ? $jogo["imagem"] : 'sem-imagem.png';
-                        echo "<img src='img/" . htmlspecialchars($img) . "' alt='" . htmlspecialchars($jogo["nome"]) . "'>";
+                        echo "<img src='" . htmlspecialchars($img) . "' alt='" . htmlspecialchars($jogo["nome"]) . "'>";
                         echo "<h3>" . htmlspecialchars($jogo["nome"]) . "</h3>";
                         echo "<p class='preco'>R$ " . number_format($jogo["preco"], 2, ',', '.') . "</p>";
                         echo "<p class='descricao'>" . htmlspecialchars($jogo["descricao"]) . "</p>";
                         
-                        // Formulário para adicionar ao carrinho
                         echo "<form method='post' action='acao.php'>";
-                        echo "<input type='hidden' name='produto_id' value='" . (int)$jogo["Id"] . "'>";
+                        echo "<input type='hidden' name='produto_id' value='" . (int)$jogo["id"] . "'>";
                         echo "<button class='btn-comprar' type='submit' name='B8'>Adicionar ao Carrinho</button>";
                         echo "</form>";
                         
