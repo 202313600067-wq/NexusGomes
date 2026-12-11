@@ -28,7 +28,7 @@ A Nexus Games é um sistema web de venda de jogos e consoles. O objetivo é ofer
 
 ## Modelo Entidade Relacionamento:
 
-![Modelo_Conceitual](MODELO CONCEITUAL.png)
+![Modelo Conceitual](MODELO_CONCEITUAL.png)
 
 ## Modelo Lógico:
 
