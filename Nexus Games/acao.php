@@ -1,4 +1,5 @@
 <?php
+// ATIVANDO OS ERROS PARA VER O QUE ESTÁ ACONTECENDO
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
@@ -9,7 +10,6 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-# Cadastrar (com verificação de e-mail)
 if (isset($_POST['B1'])) {
     require_once "email.php";
     mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
@@ -30,7 +30,6 @@ if (isset($_POST['B1'])) {
     $conn = new mysqli($server, $user, $password, $db);
     $conn->set_charset("utf8mb4");
 
-    # CPF ou e-mail já cadastrados?
     $stmt = $conn->prepare("SELECT 1 FROM usuarios WHERE cpf = ? OR email = ? LIMIT 1");
     $stmt->bind_param("ss", $cpf, $email);
     $stmt->execute();
@@ -40,7 +39,6 @@ if (isset($_POST['B1'])) {
         exit();
     }
 
-    # Nome de usuário já existe?
     $stmt = $conn->prepare("SELECT 1 FROM login_usuario WHERE conta = ? LIMIT 1");
     $stmt->bind_param("s", $conta);
     $stmt->execute();
@@ -50,7 +48,6 @@ if (isset($_POST['B1'])) {
         exit();
     }
 
-    # Token: o e-mail leva o token; o banco guarda só o hash dele
     $token = bin2hex(random_bytes(32));
     $hash  = hash('sha256', $token);
 
@@ -70,7 +67,6 @@ if (isset($_POST['B1'])) {
         $conn->commit();
     } catch (mysqli_sql_exception $e) {
         $conn->rollback();
-        // MUDANÇA AQUI: Vai mostrar o erro exato do banco de dados na tela
         die("<h3 style='color:red; font-family:Arial;'>ERRO NO BANCO DE DADOS:</h3><p style='font-family:Arial;'>" . $e->getMessage() . "</p>");
     }
 
@@ -81,7 +77,6 @@ if (isset($_POST['B1'])) {
     exit();
 }
 
-# Login (só entra quem confirmou o e-mail)
 if (isset($_POST['B5'])) {
     mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
@@ -118,7 +113,6 @@ if (isset($_POST['B5'])) {
     }
 }
 
-# Salvar venda
 if (isset($_POST['B7'])) {
     require_once "email.php";
 
@@ -185,7 +179,6 @@ if (isset($_POST['B7'])) {
     exit();
 }
 
-# Adicionar ao carrinho
 if (isset($_POST['B8'])) {
     if (!isset($_SESSION["usuario_id"])) {
         header("Location: login.php");
@@ -205,7 +198,7 @@ if (isset($_POST['B8'])) {
     }
     banco($server, $user, $password, $db, $consulta);
 
-    header("Location: index.php");
+    header("Location: carrinho.php");
     exit();
 }
 ?>
