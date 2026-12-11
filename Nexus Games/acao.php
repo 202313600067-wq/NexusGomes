@@ -1,5 +1,4 @@
 <?php
-// ATIVANDO OS ERROS PARA VER O QUE ESTÁ ACONTECENDO
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
