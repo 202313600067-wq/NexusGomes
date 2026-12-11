@@ -32,7 +32,7 @@ A Nexus Games é um sistema web de venda de jogos e consoles. O objetivo é ofer
 
 ## Modelo Lógico:
 
-![Modelo Lógico](MODELO LOGICO.png)
+![Modelo Lógico](MODELO_LOGICO.png)
 
 
 ## SQL para criação do banco de dados:
